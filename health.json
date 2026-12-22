@@ -1,0 +1,8 @@
+{
+  "app": "sitevisit-agent",
+  "status": "ok",
+  "version": "1.0.0",
+  "mode": "simulated-demo-enquiry-only",
+  "agent": "SiteVisit Reactivation Agent",
+  "proposedUrl": "https://sitevisit.productbyronee.me"
+}

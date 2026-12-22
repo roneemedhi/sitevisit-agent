@@ -1,0 +1,2 @@
+export function scoreSiteVisit({budget,timeline,area}){let s=0;if(budget>=80)s+=40;else if(budget>=50)s+=25;else if(budget>0)s+=10;if(timeline==='now')s+=35;else if(timeline==='30d')s+=25;else if(timeline==='90d')s+=10;if(String(area||'').trim())s+=25;return{score:s,label:s>=75?'Hot':s>=45?'Warm':'Cold',next:s>=75?'Offer confirmed site visit':s>=45?'Nurture with matching listings':'Park, recheck in 90 days'}}
+export function enquiryCheck(e){return Boolean(e&&e.name&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.email||'')&&e.message)}
