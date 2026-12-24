@@ -20,4 +20,4 @@ Reactivates consented dormant leads, qualifies budget, area and timeline, and bo
 ## Publish (only after Ronee approval)
 Create public repo `roneemedhi/sitevisit-agent`, push this folder, deploy Cloudflare Workers static assets with the included `wrangler.jsonc` (custom domain `sitevisit.productbyronee.me`), verify title, footer, demo and `/health.json` in a fresh tab.
 
-Footer: © Ronee Medhi · productbyronee.me · LinkedIn
+© Ronee Medhi · [productbyronee.me](https://productbyronee.me) · [LinkedIn](https://www.linkedin.com/in/roneemedhi)
