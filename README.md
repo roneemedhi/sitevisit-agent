@@ -2,7 +2,9 @@
 
 Reactivates consented dormant leads, qualifies budget, area and timeline, and books confirmed site visits.
 
-- Proposed live URL (not published yet): https://sitevisit.productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://sitevisit.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
+
 - Proposed repo: `roneemedhi/sitevisit-agent` (not created yet)
 - Buyer: Boutique brokerages and channel partners
 - Pricing: ₹19,999 / 30-day pilot, then ₹24,999/mo
