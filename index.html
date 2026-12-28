@@ -1,10 +1,349 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SiteVisit Reactivation Agent — Pilot Demo</title><meta name="description" content="Reactivates consented dormant leads, qualifies budget, area and timeline, and books confirmed site visits."><link rel="stylesheet" href="src/styles.css"><style>:root{--accent:#b45309;--bg:#f6f1e7;--dark:#17110a}</style></head><body>
-<header><a class="brand" href="#">◈ SiteVisit</a><nav><a href="#offer">Offer</a><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#enquiry">Enquiry</a><a href="#admin">Admin</a></nav><button id="theme" type="button">Dark</button></header>
-<main><section class="hero"><p class="eyebrow">Real estate · simulated demo · enquiry-only · no payments · no live messaging</p><h1>SiteVisit Reactivation Agent</h1><p>Reactivates consented dormant leads, qualifies budget, area and timeline, and books confirmed site visits.</p><p><b>For:</b> Boutique brokerages and channel partners</p><a class="cta" href="#demo">Try the demo</a></section>
-<section id="offer"><h2>Pilot offer</h2><div class="grid"><article class="card"><h3>Pricing</h3><p class="price">₹19,999 / 30-day pilot, then ₹24,999/mo</p><p>Fixed scope, measured from your log. Client owns accounts and data, pays tool/message costs. Human approval before external sends in week 1. No guaranteed revenue, meetings or bookings.</p></article><article class="card"><h3>Kill criteria</h3><p>Kill if 30 owner conversations yield fewer than 2 paid pilots, or show rate is under 20% over 50 visits.</p><p>If the pilot misses, we stop. That is the point of a pilot.</p></article></div></section>
-<section id="demo"><h2>Score a dormant lead</h2><div class="panel"><label>Budget ₹ lakh <input id="b" type="number" value="90"></label><label>Timeline <select id="t"><option value="now">Now</option><option value="30d">30 days</option><option value="90d">90 days</option></select></label><label>Preferred area <input id="a" value="Whitefield"></label><button id="go" type="button">Run demo</button><div class="result" id="r" aria-live="polite"></div></div></section>
-<section id="how"><h2>How it works</h2><ol><li>Import consented dormant leads, suppress opt-outs</li><li>Qualify budget, area, timeline in client's WhatsApp/CRM</li><li>Offer confirmed site-visit slots, human approves sends in week 1</li><li>Reminders, no-show follow-up, CRM/sheet update</li><li>Daily report: contacted, qualified, visits booked, showed</li></ol></section>
-<section id="enquiry"><h2>Enquire about a pilot</h2><form id="form"><input name="name" required placeholder="Name" autocomplete="name"><input name="email" type="email" required placeholder="Email" autocomplete="email"><textarea name="message" required placeholder="Current volume, tools, timeline"></textarea><button type="submit">Send enquiry</button><p id="formMsg"></p></form></section>
-<section id="admin"><h2>Admin inbox</h2><button id="export" type="button">Export JSON</button><div id="inbox"></div></section></main>
-<footer>© Ronee Medhi · <a href="https://productbyronee.me">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi">LinkedIn</a></footer>
-<script type="module" src="src/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteVisit — Consented enquiries, qualified visits | Simulated demo</title>
+<meta name="description" content="A simulated demo for boutique brokerages: consented enquiries qualified on WhatsApp by budget, area and timeline, with confirmed visits coordinated for your team. Enquiry-only, fictional data, no live messaging.">
+<link rel="stylesheet" href="src/styles.css">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+
+<header class="nav-wrap">
+  <nav class="nav-pill" aria-label="Main">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span> SiteVisit</a>
+    <div class="nav-links">
+      <a href="#demo">Demo studio</a>
+      <a href="#board">Visit board</a>
+      <a href="#report">Daily report</a>
+      <a href="#premium">Demo vs Premium</a>
+      <a href="#offer">Pilot offer</a>
+    </div>
+    <a class="btn btn-small btn-dark" href="#enquiry">Enquire</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero reveal">
+    <div class="hero-copy">
+      <p class="badge"><span class="dot" aria-hidden="true"></span> Simulated demo · fictional data · no live messaging</p>
+      <h1>Consented enquiries, <em>quietly qualified</em> into confirmed visits.</h1>
+      <p class="lede">SiteVisit helps a boutique brokerage work its consented enquiries on WhatsApp, Monday to Saturday, 10am to 7pm IST. Budget, area and timeline are asked once, scored with reasons, and a confirmed visit is coordinated for your team. Anything complex is handed to a human.</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="#demo">Try the demo studio</a>
+        <a class="btn btn-ghost" href="#offer">See the pilot offer</a>
+      </div>
+      <ul class="safeguards">
+        <li>Consented enquiries only</li>
+        <li>STOP opt-outs suppressed</li>
+        <li>Complex cases go to your team</li>
+        <li>No visit or sales guarantee</li>
+      </ul>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="skyline" viewBox="0 0 640 220" role="img" aria-label="Original line illustration of a quiet residential skyline at dusk">
+        <rect x="30" y="90" width="70" height="110" rx="4"/><rect x="115" y="55" width="58" height="145" rx="4"/>
+        <rect x="188" y="105" width="86" height="95" rx="4"/><rect x="290" y="38" width="64" height="162" rx="4"/>
+        <rect x="370" y="82" width="78" height="118" rx="4"/><rect x="463" y="60" width="54" height="140" rx="4"/>
+        <rect x="532" y="112" width="80" height="88" rx="4"/>
+        <circle cx="556" cy="42" r="20" class="moon"/>
+        <g class="windows"><rect x="48" y="112" width="10" height="14"/><rect x="72" y="140" width="10" height="14"/><rect x="132" y="82" width="10" height="14"/><rect x="132" y="118" width="10" height="14"/><rect x="214" y="128" width="10" height="14"/><rect x="310" y="70" width="10" height="14"/><rect x="310" y="112" width="10" height="14"/><rect x="396" y="108" width="10" height="14"/><rect x="482" y="92" width="10" height="14"/><rect x="562" y="136" width="10" height="14"/></g>
+        <line x1="10" y1="200" x2="630" y2="200"/>
+      </svg>
+
+      <div class="console" id="heroConsole">
+        <div class="console-head">
+          <span>One enquiry, end to end</span>
+          <span class="tag">Fictional example</span>
+        </div>
+        <ol class="journey" id="journeySteps">
+          <li><b>Enquiry</b><span>Consented, in hours</span></li>
+          <li><b>Qualification</b><span>Budget · area · timeline</span></li>
+          <li><b>Score</b><span>With reasons, not a black box</span></li>
+          <li><b>Visit slot</b><span>Confirmed with the buyer</span></li>
+          <li><b>Reminder</b><span>T-24h and T-2h</span></li>
+          <li><b>Broker summary</b><span>Everything your team needs</span></li>
+        </ol>
+        <div class="console-row">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Illustrative lead score ring">
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fg" id="scoreRing" cx="60" cy="60" r="50"/>
+            </svg>
+            <div class="ring-label"><strong id="heroScore">88</strong><span>score</span></div>
+          </div>
+          <div class="chat-excerpt" aria-label="Fictional chat excerpt">
+            <p class="bubble them">We are looking in Whitefield, around ₹1.4 crore, hoping to move in a month.</p>
+            <p class="bubble us">Thank you. I can offer Saturday 11am or 4pm for a first visit. Which suits you?</p>
+            <p class="bubble them">Saturday 11am works.</p>
+          </div>
+        </div>
+        <button class="btn btn-brass" id="replayJourney" type="button">Replay the journey</button>
+        <p class="fineprint" id="journeyStatus" aria-live="polite">Press replay to watch each step light up. Nothing here is a real conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Strip -->
+  <section class="strip reveal" aria-label="Pilot at a glance">
+    <div><strong>Up to 300</strong><span>consented enquiries in the pilot</span></div>
+    <div><strong>3 places</strong><span>for boutique brokerages</span></div>
+    <div><strong>10am–7pm</strong><span>Monday to Saturday, IST</span></div>
+    <div><strong>Daily report</strong><span>contacted, qualified, visits, showed</span></div>
+  </section>
+
+  <!-- 3. Demo studio -->
+  <section id="demo" class="section reveal">
+    <p class="eyebrow">Demo studio</p>
+    <h2>Score a lead. Then watch the conversation it would have.</h2>
+    <p class="section-lede">Change the choices and both panels follow. Turn consent off, or switch on a STOP opt-out, and the system refuses to pitch. That refusal is part of the product.</p>
+
+    <div class="studio">
+      <form class="panel scorer" id="scorerForm">
+        <h3>Lead scorer</h3>
+        <label>Budget, ₹ lakh
+          <span class="range-row"><input id="budgetRange" type="range" min="25" max="400" step="5" value="140">
+          <input id="budgetInput" type="number" min="0" max="2000" value="140" inputmode="numeric"></span>
+        </label>
+        <label>Preferred area
+          <select id="areaSelect">
+            <option>Baner, Pune</option>
+            <option selected>Whitefield, Bengaluru</option>
+            <option>Gurugram</option>
+            <option>Powai, Mumbai</option>
+            <option>Jubilee Hills, Hyderabad</option>
+            <option>Alwarpet, Chennai</option>
+            <option value="other">Other / still deciding</option>
+          </select>
+        </label>
+        <label>Timeline
+          <select id="timelineSelect">
+            <option value="now">Ready now</option>
+            <option value="30d" selected>Within about 30 days</option>
+            <option value="90d">Within about 90 days</option>
+            <option value="exploring">Just exploring</option>
+          </select>
+        </label>
+        <div class="two-col">
+          <label>Show budget in
+            <select id="currencySelect">
+              <option value="INR" selected>INR ₹</option><option value="USD">USD $</option>
+              <option value="AED">AED</option><option value="GBP">GBP £</option>
+            </select>
+          </label>
+          <label>Buyer timezone
+            <select id="tzSelect">
+              <option value="IST" selected>IST (India)</option><option value="Dubai">Dubai</option>
+              <option value="London">London</option><option value="NY">New York</option>
+              <option value="Singapore">Singapore</option>
+            </select>
+          </label>
+        </div>
+        <label class="toggle"><input id="consentToggle" type="checkbox" checked><span>Consent to be contacted is recorded</span></label>
+        <label class="toggle danger"><input id="optOutToggle" type="checkbox"><span>Buyer has replied STOP (opt-out)</span></label>
+
+        <div class="score-result" id="scoreResult" aria-live="polite"></div>
+      </form>
+
+      <div class="phone-wrap">
+        <div class="phone" aria-label="Simulated WhatsApp conversation, fictional">
+          <div class="phone-head"><span class="avatar" aria-hidden="true">S</span>
+            <div><strong>SiteVisit assistant</strong><span>Simulated · fictional buyer</span></div>
+          </div>
+          <div class="phone-body" id="chatBody"></div>
+          <div class="phone-foot">Demo only. No message is sent.</div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-dark" id="playChat" type="button">Play conversation</button>
+          <button class="btn btn-ghost" id="resetChat" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Visit board -->
+  <section id="board" class="section reveal">
+    <p class="eyebrow">Visit board</p>
+    <h2>A calm pipeline, not a portal.</h2>
+    <p class="section-lede">Fictional buyers, shown so you can feel the workflow. Advance a card and the counts follow. Pick a slot and the reminders write themselves.</p>
+
+    <div class="board" id="pipelineBoard" aria-live="polite"></div>
+
+    <div class="board-grid">
+      <div class="panel">
+        <h3>Offer a visit slot (IST)</h3>
+        <div class="slot-days" id="slotDays" role="group" aria-label="Choose a day"></div>
+        <div class="slot-times" id="slotTimes" role="group" aria-label="Choose a time"></div>
+        <div id="slotConfirmation" aria-live="polite"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Curated residences <span class="tag">Fictional</span></h3>
+        <div class="two-col">
+          <label>Area
+            <select id="filterArea">
+              <option value="all">All demo areas</option>
+              <option>Baner, Pune</option><option>Whitefield, Bengaluru</option><option>Gurugram</option>
+              <option>Powai, Mumbai</option><option>Jubilee Hills, Hyderabad</option><option>Alwarpet, Chennai</option>
+            </select>
+          </label>
+          <label>Max budget, ₹ lakh
+            <select id="filterBudget">
+              <option value="9999">No cap</option><option value="100">Up to ₹1 crore</option>
+              <option value="150" selected>Up to ₹1.5 crore</option><option value="250">Up to ₹2.5 crore</option>
+            </select>
+          </label>
+        </div>
+        <div id="residenceList" aria-live="polite"></div>
+        <p class="fineprint">Three invented residences for illustration. A pilot works from your own listings, curated by your team.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Daily report -->
+  <section id="report" class="section reveal">
+    <p class="eyebrow">Daily report</p>
+    <h2>One honest page, every evening.</h2>
+    <p class="section-lede">This is an illustrative sample with invented numbers, not results. It shows the shape of the report your team would receive, so you can judge the format before anything begins.</p>
+    <div class="panel report-panel">
+      <div class="report-head">
+        <label>Sample day
+          <select id="reportDate">
+            <option value="0">Sample day one</option>
+            <option value="1">Sample day two</option>
+            <option value="2">Sample day three</option>
+          </select>
+        </label>
+        <span class="tag">Illustrative sample, not results</span>
+      </div>
+      <div class="report-stats" id="reportStats"></div>
+      <div class="chart" id="reportChart" role="img" aria-label="Bar chart of the illustrative sample report"></div>
+      <p class="fineprint" id="reportNote"></p>
+    </div>
+  </section>
+
+  <!-- 6. Demo vs Premium -->
+  <section id="premium" class="section reveal">
+    <p class="eyebrow">Demo vs Premium</p>
+    <h2>What this page is, and what a pilot adds.</h2>
+    <div class="table-wrap panel">
+      <table>
+        <thead><tr><th scope="col">Capability</th><th scope="col">This demo</th><th scope="col">Pilot / Premium</th></tr></thead>
+        <tbody>
+          <tr><td>Lead scoring with reasons</td><td>Working, fictional inputs</td><td>On your consented enquiries</td></tr>
+          <tr><td>WhatsApp conversation</td><td>Simulated in your browser</td><td>Your WhatsApp, in agreed hours</td></tr>
+          <tr><td>Visit coordination and reminders</td><td>Illustrated</td><td>Coordinated with your team</td></tr>
+          <tr><td>Daily report</td><td>Illustrative sample</td><td>Your real numbers, daily</td></tr>
+          <tr><td>CRM, team inbox, roles, audit log</td><td>Locked preview below</td><td>Gated, after registration and payment</td></tr>
+          <tr><td>Payments on this page</td><td>None, enquiry-only</td><td>Invoice details confirmed before payment</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="locked-grid" id="lockedGrid"></div>
+
+    <div class="panel admin-panel">
+      <h3>Admin preview <span class="tag">Simulated, locked</span></h3>
+      <p>Administration sits behind central sign-in at <strong>auth.productbyronee.me</strong>, verified on the server, fail-closed. This public demo holds no client data, sends nothing, and cannot unlock anything from the browser. Premium access is granted after registration and payment are confirmed, never by a client-side payment gate.</p>
+      <button class="btn btn-ghost" type="button" data-enquire>Enquire about admin access</button>
+    </div>
+  </section>
+
+  <!-- 7. Offer, FAQ, enquiry -->
+  <section id="offer" class="section reveal">
+    <p class="eyebrow">Pilot offer</p>
+    <h2>Three places. One fixed scope. No theatre.</h2>
+    <div class="offer-grid">
+      <article class="panel price-panel">
+        <p class="price">₹19,999 <span>plus GST if applicable</span></p>
+        <p class="price-sub">30-day pilot · up to 300 consented enquiries</p>
+        <ul class="ticks">
+          <li>Three pilot places, for boutique brokerages</li>
+          <li>Consented enquiries only, Monday to Saturday, 10am to 7pm IST</li>
+          <li>WhatsApp qualification of budget, area and timeline</li>
+          <li>Confirmed visits coordinated, reminders sent in scope</li>
+          <li>Complex cases handed to your team, with a summary</li>
+          <li>Then ₹24,999/month plus GST if applicable, only if both sides agree</li>
+        </ul>
+        <p class="fineprint">No visit or sales guarantee. Reply for a 15-minute call to check fit. Invoice details are confirmed before any payment. This page takes no payments.</p>
+        <a class="btn btn-dark" href="#enquiry">Enquire about a pilot place</a>
+      </article>
+
+      <div class="panel">
+        <h3>In scope</h3>
+        <ul class="ticks">
+          <li>Working consented enquiries you already hold</li>
+          <li>Qualification, scoring with reasons, visit offers</li>
+          <li>Reminders, no-show follow-up, broker summaries</li>
+          <li>A daily report your team can act on</li>
+        </ul>
+        <h3>Out of scope</h3>
+        <ul class="crosses">
+          <li>Cold outreach or bought lists</li>
+          <li>Negotiation, legal or loan advice</li>
+          <li>Anything outside agreed hours</li>
+          <li>Promises about visits or sales</li>
+        </ul>
+        <h3>Safeguards</h3>
+        <ul class="ticks">
+          <li>STOP opt-outs suppressed, consent checked first</li>
+          <li>Human handoff for anything complex or sensitive</li>
+          <li>Your accounts and your data stay yours</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="faq" id="faq">
+      <h3>Questions, answered plainly</h3>
+      <div class="faq-item"><button type="button" aria-expanded="false">Is this demo connected to WhatsApp?</button>
+        <div class="faq-body" hidden><p>No. It is a simulated demo with fictional data and no live messaging. A pilot connects to your own WhatsApp only after we agree scope together.</p></div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">Whose enquiries are worked?</button>
+        <div class="faq-body" hidden><p>Only enquiries where consent to be contacted is recorded. No consent, no message. Anyone who replies STOP is suppressed.</p></div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">What hours does it run?</button>
+        <div class="faq-body" hidden><p>Monday to Saturday, 10am to 7pm IST. Outside those hours, enquiries wait for the next working window.</p></div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">What happens with a difficult buyer?</button>
+        <div class="faq-body" hidden><p>Complex, sensitive or negotiation questions are handed to your team with a summary of budget, area, timeline and the conversation so far.</p></div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">What does it cost, exactly?</button>
+        <div class="faq-body" hidden><p>₹19,999 plus GST if applicable for a 30-day pilot covering up to 300 consented enquiries. Afterwards, ₹24,999/month plus GST if applicable only if both sides agree to continue. Invoice details are confirmed before any payment, and this page takes no payments.</p></div></div>
+      <div class="faq-item"><button type="button" aria-expanded="false">Is any outcome promised?</button>
+        <div class="faq-body" hidden><p>No. There is no visit or sales guarantee. The pilot is measured on the work done and reported daily, so you can decide with real numbers from your own enquiries.</p></div></div>
+    </div>
+  </section>
+
+  <section id="enquiry" class="section reveal">
+    <p class="eyebrow">Enquiry builder</p>
+    <h2>Write it once. Send it your way.</h2>
+    <p class="section-lede">Fill four fields and the enquiry composes itself. Copy it, or open it in your email. Nothing is submitted from this page, and no fake confirmation will pretend otherwise.</p>
+    <div class="studio">
+      <form class="panel" id="enquiryForm">
+        <label>Your name <input id="enqName" type="text" autocomplete="name" placeholder="e.g. Priya Nair"></label>
+        <label>Firm <input id="enqFirm" type="text" autocomplete="organization" placeholder="e.g. Nair Estates"></label>
+        <label>Main city <input id="enqCity" type="text" placeholder="e.g. Bengaluru"></label>
+        <label>Consented enquiries a month <input id="enqVolume" type="text" inputmode="numeric" placeholder="e.g. 180"></label>
+        <div class="cta-row">
+          <button class="btn btn-dark" id="copyEnquiry" type="button">Copy enquiry</button>
+          <a class="btn btn-brass" id="mailtoEnquiry" href="mailto:roneemedhi@gmail.com?subject=SiteVisit%20pilot%20enquiry">Open in email</a>
+        </div>
+        <p class="fineprint" id="copyStatus" aria-live="polite">Reply for a 15-minute call. Invoice details are confirmed before any payment.</p>
+      </form>
+      <div class="panel letter" aria-label="Composed enquiry preview">
+        <p class="letter-head">Your enquiry, as it will read</p>
+        <pre id="enquiryPreview"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© Ronee Medhi · <a href="https://productbyronee.me">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi">LinkedIn</a></p>
+  <p class="fineprint">Simulated demo · fictional data · enquiry-only · no payments · no live messaging</p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

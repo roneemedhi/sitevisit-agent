@@ -1,8 +1,8 @@
-# SiteVisit Reactivation Agent
+# SiteVisit — Consented Enquiries, Qualified Visits
 
 > Your dormant leads already know your project. The work is knowing which ones to call first.
 
-A simulated demo for reactivating consented real estate leads. Score a dormant lead on budget, timeline and preferred area, and get a clear next step, from offering a confirmed site visit to parking the lead for a later recheck.
+A premium simulated demo for boutique brokerages: consented enquiries qualified on WhatsApp by budget, area and timeline, scored with reasons, and coordinated into confirmed visits for your team.
 
 🚀 **Live Interactive Demo:** [Launch App](https://sitevisit.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
@@ -13,35 +13,63 @@ A simulated demo for reactivating consented real estate leads. Score a dormant l
 
 Boutique brokerages and channel partners sitting on consented leads that went quiet, who need a fair order to work them in rather than a louder blast.
 
-## What it does
+## Overview
 
-- Scores a lead out of 100 from three inputs you can change, budget in lakh, buying timeline and preferred area.
-- Labels the lead Hot, Warm or Cold, with the next step attached, offer a confirmed site visit, nurture with matching listings, or park and recheck in 90 days.
-- Shows the pilot workflow end to end, import consented leads, suppress opt-outs, qualify, offer visit slots with human approval before sends, then reminders and a daily report.
-- Keeps the enquiry form honest for a demo, entries save in your browser only, and the admin inbox can export them as JSON.
-- Light and dark themes, and the whole demo runs on the page with no account and no uploads.
+SiteVisit works a brokerage's consented enquiries Monday to Saturday, 10am to 7pm IST. It asks budget, area and timeline once, scores the lead with plain-language reasons, offers a confirmed visit slot, sends reminders, and hands anything complex to a human with a broker summary. This page is a simulated demo with fictional data and no live messaging. It is enquiry-only and takes no payments.
+
+Pilot offer: three pilot places for boutique brokerages, up to 300 consented enquiries, ₹19,999 plus GST if applicable for 30 days, then ₹24,999/month plus GST if applicable only if both sides agree. No visit or sales guarantee. Reply for a 15-minute call. Invoice details are confirmed before any payment.
+
+## Key Capabilities
+
+- Hero journey console with replay: enquiry, qualification, score with reasons, visit slot, reminder, broker summary
+- Lead scorer covering budget in ₹ lakh, six demo areas plus other, timeline, illustrative currency conversion (INR, USD, AED, GBP, labelled not a live rate) and buyer timezone conversion (IST, Dubai, London, New York, Singapore)
+- Consent and STOP opt-out toggles that block or suppress the lead with no score and no pitch
+- Simulated WhatsApp phone whose script follows the scorer choices, with typing indicator and human handoff line
+- Visit pipeline board with four stages, advance buttons and live counts, using fictional buyers
+- Visit slot picker with confirmation card and T-24h, T-2h and no-show reminder timeline
+- Area and budget filters over three curated fictional residences, each with match reasons
+- Daily report dashboard preview with clearly labelled illustrative sample numbers
+- Demo vs Premium comparison, locked premium cards, and a simulated locked admin preview behind central auth
+- Working FAQ accordion and an enquiry builder with copy button and mailto link, with no fake submission claim
 
 ## What to try first
 
-1. Run the demo with the sample lead, then drop the budget and stretch the timeline to see the score and next step change.
-2. Clear the preferred area and watch what that alone does to the label.
-3. Read the pilot offer and the kill criteria, they are the terms a real pilot would be judged on.
+1. Replay the hero journey, then change budget, area and timeline in the scorer to see the score, reasons and next step change.
+2. Turn consent off, then switch on STOP, and watch scoring and the pitch get blocked.
+3. Advance a card on the pipeline board, pick a visit slot, and read the pilot terms in full.
 
 ## Status
 
-Simulated demo, enquiry only. No payments, no live messaging, no real client data, and nothing you type leaves your browser. Booking a real visit, messaging leads and updating a CRM are the pilot workflow shown on the page, they are not connected in this demo. Pilot pricing is shown on the live page, enquire there for current terms.
+Simulated demo, enquiry only. No payments, no live messaging, no real client data, and nothing you type leaves your browser. Booking a real visit, messaging leads and updating a CRM are the pilot workflow shown on the page, they are not connected in this demo.
+
+## Demo vs Premium
+
+The demo runs entirely in the browser with fictional data. Premium capabilities, including client WhatsApp and CRM connection, real consented lead import, team inbox, analytics, multi-city and global coverage, roles and audit log, are gated after registration and payment. There is no client-side payment gate, and administration is verified server-side through central auth at auth.productbyronee.me, fail-closed.
+
+## Safeguards
+
+- Consented enquiries only, STOP opt-outs suppressed before any scoring or pitch
+- Working hours Monday to Saturday, 10am to 7pm IST
+- Complex or sensitive cases handed to the brokerage team with a summary
+- No invented clients, metrics, logos or endorsements anywhere on the page
+- Sample report numbers are labelled illustrative sample, not results
+- Enquiry-only, no payments taken on the page, invoice details confirmed before any payment
 
 ## Run locally
 
 ```bash
-npm run serve
-# open http://localhost:8801
-npm test
+npm test          # run the logic tests
+npm run serve     # serve locally on http://localhost:8801
 ```
+
+Then open http://localhost:8801 in a browser. Everything works offline apart from the central-auth admin check script and outbound footer and email links.
 
 ## Tech stack
 
-Plain HTML, CSS and JavaScript modules, no build step and no dependencies. Scoring logic sits in `src/logic.js` with tests in `tests/logic.test.mjs`.
+- Static HTML, CSS and vanilla JavaScript modules, no build step and no dependencies
+- System fonts only (Georgia serif plus system sans), original inline SVG art, no external CDN, fonts or images
+- Pure logic in `src/logic.js`, tested with the Node test runner in `tests/logic.test.mjs`
+- Cloudflare Workers static assets via the included `wrangler.jsonc`
 
 ## Contributing
 
@@ -50,3 +78,5 @@ Issues and suggestions are welcome. Keep changes focused, run `npm test`, and ne
 ## Licence
 
 No licence is stated in this repository. The code is public to read and evaluate, but no reuse rights are granted until a licence is added.
+
+Footer: © Ronee Medhi · productbyronee.me · LinkedIn
