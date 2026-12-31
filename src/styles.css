@@ -246,3 +246,66 @@ footer a{color:var(--ink);font-weight:650}
   .console,.console:hover{transform:none}
   .btn:hover{transform:none}
 }
+
+/* Batch 5 theme audit: AA light/dark tokens, 48px targets, overlap-free.
+   No new 3D walkthrough: this is lead qualification, and the residences are
+   fictional text cards with no floorplan data to explore spatially. The old
+   decorative console tilt is removed so nothing can overlap neighbouring text. */
+[data-theme="light"]{color-scheme:light;--ivory:#f7f2e9;--ivory-2:#efe6d6;--paper:#fffdf8;--ink:#1c1913;--ink-soft:#4a4438;--brass:#7a5510;--brass-soft:#7a5510;--line:#8a7550;--sage:#44573e;--clay:#7c3524;--focus:#7a5510;--on-brass:#ffffff;--input-bg:#ffffff;--nav-bg:rgba(255,253,248,.96);--active-bg:#fbf3df;--phone-bg:#fdfaf2;--msg-buyer:#ffffff;--msg-assistant:#e4ecd9;--confirm-bg:#eef2e4;--column-bg:rgba(255,253,248,.85)}
+[data-theme="dark"]{color-scheme:dark;--ivory:#171310;--ivory-2:#2a2118;--paper:#241d14;--ink:#f3ead8;--ink-soft:#d8cbb2;--brass:#e8c87a;--brass-soft:#e8c87a;--line:#a68d5f;--sage:#a8bfa0;--clay:#f0b8a6;--focus:#e8c87a;--on-brass:#241d14;--input-bg:#171310;--nav-bg:rgba(36,29,20,.97);--active-bg:#3a2d18;--phone-bg:#241d14;--msg-buyer:#2a2118;--msg-assistant:#2e3d2a;--confirm-bg:#26301f;--column-bg:rgba(36,29,20,.9);--shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+:focus-visible{outline-color:var(--focus)}
+.nav-pill{background:var(--nav-bg)}
+.brand,.nav-links a{display:inline-flex;align-items:center;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
+.btn-brass{background:var(--brass);color:var(--on-brass)}
+.btn-ghost{color:var(--ink);border-color:var(--ink)}
+.console,.console:hover{transform:none}
+.journey li{opacity:1;background:var(--ivory)}
+.journey li.active{background:var(--active-bg);transform:none}
+input,select,textarea{background:var(--input-bg);color:var(--ink);border-color:var(--line);min-height:48px}
+input[type=range]{height:48px;min-height:48px;min-width:0}
+.range-row input[type=range]{flex:1 1 auto}
+.toggle{align-items:center;min-height:48px}
+.toggle input{width:28px;height:28px;min-height:28px}
+.lead-card button,.slot-btn{min-height:48px}
+.lead-card button{color:var(--brass);border-color:var(--brass)}
+.lead-card button:hover{background:var(--brass);color:var(--on-brass)}
+.lead-card button:disabled{color:var(--ink-soft);border-color:var(--line);background:none}
+.phone{background:var(--phone-bg)}
+.phone-body{background:linear-gradient(180deg,var(--ivory),var(--ivory-2))}
+.msg.buyer{background:var(--msg-buyer)} .msg.assistant,.typing{background:var(--msg-assistant)}
+.column{background:var(--column-bg)}
+.confirmation{background:var(--confirm-bg);border-color:var(--line)}
+.reminders li{border-top-color:var(--line)}
+.locked-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+[data-theme="dark"] .orb-a{background:#4a3b22} [data-theme="dark"] .orb-b{background:#2e3d2a}
+[data-theme="dark"] .skyline rect{fill:#4a3b22} [data-theme="dark"] .skyline .windows rect{fill:var(--brass)}
+[data-theme="dark"] .strip strong{color:#7a5510} [data-theme="dark"] .strip span{color:#4a4438}
+[data-theme="dark"] .phone-head span{color:#4a4438}
+[data-theme="dark"] .locked-card p{color:#4a4438}
+[data-theme="dark"] .locked-card .gate,[data-theme="dark"] .locked-card::after{color:#7a5510}
+[data-theme="dark"] .label-hot{background:#3a2d18;color:#ffd479}
+[data-theme="dark"] .label-warm{background:#33301c;color:#e8e4b8}
+[data-theme="dark"] .label-cold{background:#26301f;color:#cfe0c8}
+[data-theme="dark"] .label-blocked{background:#3d2018;color:#ffb4a2}
+table{min-width:0;table-layout:fixed} th,td{overflow-wrap:anywhere}
+footer a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px}
+.hero>*,.studio>*,.board-grid>*,.offer-grid>*,.board>*,.strip>*{min-width:0}
+h1,h2,h3,.lede,.section-lede,.price{overflow-wrap:break-word}
+@media(max-width:1024px){
+  .nav-links{display:flex;order:3;width:100%;margin-left:0;gap:6px 16px}
+}
+@media(max-width:480px){
+  .hero,.section{padding-left:16px;padding-right:16px}
+  .strip{padding:0 16px}
+  .journey{grid-template-columns:1fr 1fr}
+  .bar-row{grid-template-columns:88px minmax(0,1fr) 38px}
+}
+.toggle input{width:44px;height:44px;min-height:44px}
+.strip strong{color:#e8c87a}
+[data-theme="dark"] .strip strong{color:#7a5510}
+.locked-card .gate,.locked-card::after{color:#e8c87a}
+[data-theme="dark"] .locked-card .gate,[data-theme="dark"] .locked-card::after{color:#7a5510}
+.avatar{color:var(--on-brass)}
+input::placeholder,textarea::placeholder{color:var(--ink-soft);opacity:1}
+.phone-head .avatar{color:var(--on-brass)}

@@ -1,4 +1,4 @@
-import { scoreLead, convertBudget, formatVisitTime, enquiryText } from './logic.js';
+import { scoreLead, convertBudget, formatVisitTime, enquiryText, clampNumber } from './logic.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -37,17 +37,7 @@ async function replayJourney() {
 }
 $('#replayJourney').addEventListener('click', replayJourney);
 
-/* Hero console tilt (pointer only, reduced-motion safe) */
-const consoleEl = $('#heroConsole');
-if (!reducedMotion && window.matchMedia('(pointer:fine)').matches) {
-  consoleEl.addEventListener('pointermove', (e) => {
-    const r = consoleEl.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
-    const y = ((e.clientY - r.top) / r.height - 0.5) * -6;
-    consoleEl.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
-  });
-  consoleEl.addEventListener('pointerleave', () => { consoleEl.style.transform = ''; });
-}
+/* No decorative tilt: flat console cannot overlap neighbouring text. */
 
 /* 3. Scorer + chat simulator */
 const fields = {
@@ -59,7 +49,7 @@ const timelineWords = { now: 'ready to move now', '30d': 'hoping to move within 
 
 function currentLead() {
   return {
-    budgetLakh: Number(fields.budget.value) || 0,
+    budgetLakh: clampNumber(fields.budget.value, 0, 1000000, 0),
     area: fields.area.value, timeline: fields.timeline.value,
     consent: fields.consent.checked, optOut: fields.optOut.checked,
   };
@@ -153,8 +143,17 @@ $('#resetChat').addEventListener('click', () => resetChat());
 
 fields.range.addEventListener('input', () => { fields.budget.value = fields.range.value; renderScore(); });
 fields.budget.addEventListener('input', () => {
-  const v = Math.min(400, Math.max(25, Number(fields.budget.value) || 25));
-  fields.range.value = v; renderScore();
+  const raw = Number(fields.budget.value);
+  const limited = clampNumber(fields.budget.value, 0, 1000000, 0);
+  const note = $('#budgetNote');
+  if (Number.isFinite(raw) && limited !== raw) {
+    fields.budget.value = String(limited);
+    if (note) note.textContent = `Budget is limited to 1,000,000 lakh, so ${raw.toLocaleString('en-GB')} was changed to ${limited.toLocaleString('en-GB')}. The slider covers 25 to 400 lakh.`;
+  } else if (note) {
+    note.textContent = 'Budget is limited to 0 to 1,000,000 lakh. The slider covers 25 to 400 lakh.';
+  }
+  fields.range.value = Math.min(400, Math.max(25, limited || 25));
+  renderScore();
 });
 [fields.area, fields.timeline, fields.currency, fields.tz, fields.consent, fields.optOut]
   .forEach((el) => el.addEventListener('change', () => { renderScore(); resetChat('Choices changed. Press play to hear the updated conversation.'); }));
@@ -208,7 +207,7 @@ function renderSlots() {
   $('#slotConfirmation').innerHTML = `
     <div class="confirmation">
       <h4>Visit confirmed, in this simulation</h4>
-      <p><strong>${esc(chosenDay.label)} at ${esc(chosenTime)} IST</strong>, shown to the buyer as <strong>${esc(buyerTime)}</strong>.</p>
+      <p><strong>${esc(chosenDay.label)} at ${esc(chosenTime)} IST</strong><br>Shown to the buyer as <strong>${esc(buyerTime)}</strong>.</p>
       <ul class="reminders">
         <li><strong>T-24h:</strong> a calm reminder with the address and who will meet them.</li>
         <li><strong>T-2h:</strong> a short check-in, with an easy reschedule option.</li>
@@ -298,6 +297,18 @@ function renderEnquiry() {
   return text;
 }
 Object.values(enq).forEach((el) => el.addEventListener('input', renderEnquiry));
+enq.volume.addEventListener('change', () => {
+  const raw = Number(enq.volume.value.replace(/[^0-9.]/g, ''));
+  const note = $('#volumeNote');
+  if (enq.volume.value.trim() && Number.isFinite(raw)) {
+    const limited = clampNumber(raw, 0, 1000000, 0);
+    if (limited !== raw) {
+      enq.volume.value = String(limited);
+      if (note) note.textContent = `Volume is limited to 1,000,000, so ${raw.toLocaleString('en-GB')} was changed to ${limited.toLocaleString('en-GB')}.`;
+    }
+  }
+  renderEnquiry();
+});
 renderEnquiry();
 $('#copyEnquiry').addEventListener('click', async () => {
   const text = renderEnquiry();
