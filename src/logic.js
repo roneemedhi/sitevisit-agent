@@ -6,6 +6,12 @@ const KNOWN_AREAS = [
   'Jubilee Hills, Hyderabad', 'Alwarpet, Chennai',
 ];
 
+export function clampNumber(value, min = 0, max = 1000000, fallback = 0) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
 export function scoreLead({ budgetLakh = 0, timeline = 'exploring', area = '', consent = false, optOut = false } = {}) {
   if (optOut) {
     return {
@@ -21,7 +27,7 @@ export function scoreLead({ budgetLakh = 0, timeline = 'exploring', area = '', c
       next: 'Do not message. Only proceed if the person enquires and consents first.',
     };
   }
-  const budget = Number(budgetLakh) || 0;
+  const budget = clampNumber(budgetLakh, 0, 1000000, 0);
   const reasons = [];
   let score = 0;
   if (budget >= 200) { score += 40; reasons.push(`Budget ₹${budget} lakh sits in the premium band for a curated shortlist.`); }
@@ -60,7 +66,7 @@ const CURRENCY_LOCALES = { INR: 'en-IN', USD: 'en-US', AED: 'en-AE', GBP: 'en-GB
 export function convertBudget(lakh, currency = 'INR') {
   const code = String(currency).toUpperCase();
   const safeCode = ILLUSTRATIVE_RATES[code] ? code : 'INR';
-  const amount = (Number(lakh) || 0) * 100000 * ILLUSTRATIVE_RATES[safeCode];
+  const amount = clampNumber(lakh, 0, 1000000, 0) * 100000 * ILLUSTRATIVE_RATES[safeCode];
   const formatted = new Intl.NumberFormat(CURRENCY_LOCALES[safeCode], {
     style: 'currency', currency: safeCode, maximumFractionDigits: 0,
   }).format(amount);
@@ -81,14 +87,19 @@ const TZ_MAP = {
 // Default slot: an illustrative Saturday 11:00 IST visit.
 export function formatVisitTime(tz = 'IST', slotISO = '2027-01-09T11:00:00+05:30') {
   const zone = TZ_MAP[tz] || 'Asia/Kolkata';
+  const when = new Date(slotISO);
+  const safeWhen = Number.isNaN(when.getTime()) ? new Date('2027-01-09T11:00:00+05:30') : when;
   const text = new Intl.DateTimeFormat('en-GB', {
     timeZone: zone, weekday: 'short', day: 'numeric', month: 'short',
     hour: 'numeric', minute: '2-digit', hour12: true,
-  }).format(new Date(slotISO));
+  }).format(safeWhen);
   return `${text} (${tz})`;
 }
 
 export function enquiryText({ name = '', firm = '', city = '', volume = '' } = {}) {
+  name = String(name).slice(0, 120); firm = String(firm).slice(0, 120); city = String(city).slice(0, 120);
+  const volumeNumber = Number(String(volume).replace(/[^0-9.]/g, ''));
+  volume = String(volume).trim() && Number.isFinite(volumeNumber) ? String(clampNumber(volumeNumber, 0, 1000000, 0)) : '';
   const who = String(name).trim()
     ? `I am ${String(name).trim()}${String(firm).trim() ? ` from ${String(firm).trim()}` : ''}.`
     : 'Hello,';

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SiteVisit — Consented enquiries, qualified visits | Simulated demo</title>
 <meta name="description" content="A simulated demo for boutique brokerages: consented enquiries qualified on WhatsApp by budget, area and timeline, with confirmed visits coordinated for your team. Enquiry-only, fictional data, no live messaging.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f2e9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171310">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="src/styles.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
@@ -22,6 +25,7 @@
       <a href="#premium">Demo vs Premium</a>
       <a href="#offer">Pilot offer</a>
     </div>
+    <button class="btn btn-small btn-ghost theme-toggle" type="button" aria-pressed="false">Dark theme</button>
     <a class="btn btn-small btn-dark" href="#enquiry">Enquire</a>
   </nav>
 </header>
@@ -108,8 +112,9 @@
         <h3>Lead scorer</h3>
         <label>Budget, ₹ lakh
           <span class="range-row"><input id="budgetRange" type="range" min="25" max="400" step="5" value="140">
-          <input id="budgetInput" type="number" min="0" max="2000" value="140" inputmode="numeric"></span>
+          <input id="budgetInput" type="number" min="0" max="1000000" value="140" inputmode="numeric" aria-describedby="budgetNote"></span>
         </label>
+        <p class="fineprint" id="budgetNote" role="status" aria-live="polite">Budget is limited to 0 to 1,000,000 lakh. The slider covers 25 to 400 lakh.</p>
         <label>Preferred area
           <select id="areaSelect">
             <option>Baner, Pune</option>
@@ -321,10 +326,11 @@
     <p class="section-lede">Fill four fields and the enquiry composes itself. Copy it, or open it in your email. Nothing is submitted from this page, and no fake confirmation will pretend otherwise.</p>
     <div class="studio">
       <form class="panel" id="enquiryForm">
-        <label>Your name <input id="enqName" type="text" autocomplete="name" placeholder="e.g. Priya Nair"></label>
-        <label>Firm <input id="enqFirm" type="text" autocomplete="organization" placeholder="e.g. Nair Estates"></label>
-        <label>Main city <input id="enqCity" type="text" placeholder="e.g. Bengaluru"></label>
-        <label>Consented enquiries a month <input id="enqVolume" type="text" inputmode="numeric" placeholder="e.g. 180"></label>
+        <label>Your name <input id="enqName" type="text" maxlength="120" autocomplete="name" placeholder="e.g. Priya Nair"></label>
+        <label>Firm <input id="enqFirm" type="text" maxlength="120" autocomplete="organization" placeholder="e.g. Nair Estates"></label>
+        <label>Main city <input id="enqCity" type="text" maxlength="120" placeholder="e.g. Bengaluru"></label>
+        <label>Consented enquiries a month <input id="enqVolume" type="text" inputmode="numeric" placeholder="e.g. 180" aria-describedby="volumeNote"></label>
+        <p class="fineprint" id="volumeNote" role="status" aria-live="polite">Volume is limited to 0 to 1,000,000.</p>
         <div class="cta-row">
           <button class="btn btn-dark" id="copyEnquiry" type="button">Copy enquiry</button>
           <a class="btn btn-brass" id="mailtoEnquiry" href="mailto:roneemedhi@gmail.com?subject=SiteVisit%20pilot%20enquiry">Open in email</a>

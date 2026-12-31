@@ -33,6 +33,7 @@ Pilot offer: three pilot places for boutique brokerages, up to 300 consented enq
 - Daily report dashboard preview with clearly labelled illustrative sample numbers
 - Demo vs Premium comparison, locked premium cards, and a simulated locked admin preview behind central auth
 - Working FAQ accordion and an enquiry builder with copy button and mailto link, with no fake submission claim
+- Light and dark themes with a saved choice, system preference on first visit, WCAG AA text and 48px controls in both themes. Budget and enquiry volume are limited to 0 to 1,000,000 with a plain-English note when changed. No 3D walkthrough: this is lead qualification and the residences are fictional text cards with no floorplan data, so a spatial tour would invent detail.
 
 ## What to try first
 
